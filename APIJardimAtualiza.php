@@ -17,13 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' )
         }
 
         $id_planta = $_POST['id'] ?? null;
-        $nome = $_POST['nome'] ?? null;
-        $especie = $_POST['especie'] ?? null;
+        $nome_popular = $_POST['nome_popular'] ?? null;
+        $tipo_especie = $_POST['tipo_especie'] ?? null;
         $qtd_rega = $_POST['qtd_rega'] ?? null;
-        $local = $_POST['local'] ?? null;
+        $nome_local = $_POST['nome_local'] ?? null;
         $foto_url = $_POST['foto_url'] ?? null;
         
-        if (!$id_planta || !$nome || !$especie || !$qtd_rega || !$local) {
+        if (!$id_planta || !$nome_popular || !$tipo_especie || !$qtd_rega || !$nome_local) {
             throw new Exception("Dados incompletos ou ID da planta faltando.");
         }
 
@@ -31,17 +31,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' )
         require_once('dbConnect.php'); 
         mysqli_set_charset($conn, $charset);
         
-        $query = 'UPDATE Plantas SET 
-                    nome = ?, 
-                    especie = ?, 
+        $query = 'UPDATE plantas SET 
+                    nome_popular = ?, 
+                    tipo_especie = ?, 
                     qtd_rega = ?, 
-                    local = ?, 
+                    nome_local = ?, 
                     foto_url = ?
                   WHERE id = ?';
         
         $stmt = mysqli_prepare($conn, $query);
 
-        mysqli_stmt_bind_param($stmt, 'sssssi', $nome, $especie, $qtd_rega, $local, $foto_url, $id_planta);
+        mysqli_stmt_bind_param($stmt, 'sssssi', $nome_popular, $tipo_especie, $qtd_rega, $nome_local, $foto_url, $id_planta);
 
         $result = mysqli_stmt_execute($stmt);
         
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' )
         {
             if (mysqli_stmt_affected_rows($stmt) > 0) {
                 $response['status'] = 'sucesso';
-                $response['mensagem'] = "Planta '$nome' (ID: $id_planta) alterada com sucesso!";
+                $response['mensagem'] = "Planta '$nome_popular' (ID: $id_planta) alterada com sucesso!";
             } else {
                 $response['status'] = 'aviso';
                 $response['mensagem'] = "Planta não alterada. Nenhum registro afetado (talvez o ID não exista ou não houve mudança de dados).";

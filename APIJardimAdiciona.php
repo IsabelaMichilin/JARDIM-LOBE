@@ -16,10 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' )
             exit;
         }
 
-        $nome = $_POST['nome'] ?? null;
-        $especie = $_POST['especie'] ?? null;
+        $nome_popular = $_POST['nome popular'] ?? null;
+        $tipo_especie = $_POST['tipo_especie'] ?? null;
         $qtd_rega = $_POST['qtd_rega'] ?? null;
-        $local = $_POST['local'] ?? null;
+        $nome_local = $_POST['nome_local'] ?? null;
         $foto_url = $_POST['foto_url'] ?? null;
         
         if (!$nome || !$especie) {
@@ -29,11 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' )
         require_once('dbConnect.php'); 
         mysqli_set_charset($conn, $charset);
         
-        $query = 'INSERT INTO Plantas (nome, especie, qtd_rega, local, foto_url) VALUES (?, ?, ?, ?, ?)';
+        $query = 'INSERT INTO Plantas (nome_popular, tipo_especie, qtd_rega, nome_local, foto_url) VALUES (?, ?, ?, ?, ?)';
 
         $stmt = mysqli_prepare($conn, $query);
 
-        mysqli_stmt_bind_param($stmt, 'sssss', $nome, $especie, $qtd_rega, $local, $foto_url);
+        mysqli_stmt_bind_param($stmt, 'sssss', $nome_popular, $tipo_especie, $qtd_rega, $nome_local, $foto_url);
 
         $result = mysqli_stmt_execute($stmt);
         
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' )
         {
             if (mysqli_stmt_affected_rows($stmt) > 0) {
                 $response['status'] = 'sucesso';
-                $response['mensagem'] = "Planta '$nome' incluída com sucesso!";
+                $response['mensagem'] = "Planta '$nome_popular' incluída com sucesso!";
             } else {
                 $response['status'] = 'aviso';
                 $response['mensagem'] = "Planta não incluída. Nenhum registro afetado.";

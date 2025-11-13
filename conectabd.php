@@ -5,7 +5,7 @@ define( 'USER', 'root' );
 
 define( 'PASS', '' );
 
-define( 'DB', 'escoladb' );
+define( 'DB', 'jardim_db' );
 
 
 $charset = 'utf8';

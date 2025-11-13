@@ -1,4 +1,4 @@
 <?php
-$Token = "LOBE123";
+$Token = "Lobe123";
 
 ?>
